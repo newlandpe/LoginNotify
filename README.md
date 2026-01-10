@@ -4,16 +4,16 @@ A PocketMine-MP plugin designed to provide flexible login notifications. It dete
 
 ## Features
 
--   **Player Login Detection:** Automatically identifies when players log into the server.
--   **IP Address Logging:** Captures the IP address from which a player logs in.
--   **BindingManager Integration:** Leverages the BindingManager plugin to dispatch detailed login notifications, allowing for customizable notification delivery methods (e.g., to Discord, Telegram, etc., depending on BindingManager's configuration).
--   **Lightweight:** Focuses solely on login event detection and notification dispatch, ensuring minimal server overhead.
+- **Player Login Detection:** Automatically identifies when players log into the server.
+- **IP Address Logging:** Captures the IP address from which a player logs in.
+- **BindingManager Integration:** Leverages the BindingManager plugin to dispatch detailed login notifications, allowing for customizable notification delivery methods (e.g., to Discord, Telegram, etc., depending on BindingManager's configuration).
+- **Lightweight:** Focuses solely on login event detection and notification dispatch, ensuring minimal server overhead.
 
 ## Dependencies
 
 This plugin requires the following plugin to be installed on your server:
 
--   **[BindingManager](https://poggit.pmmp.io/p/BindingManager)**: Used for dispatching notifications.
+- **[BindingManager](https://poggit.pmmp.io/p/BindingManager)**: Used for dispatching notifications.
 
 ## Working Principle
 
@@ -21,10 +21,10 @@ Upon a player successfully logging into the server, LoginNotify creates a notifi
 
 ## Installation
 
-1.  Download the latest `.phar` file from the [Poggit CI page](https://poggit.pmmp.io/ci/newlandpe/LoginNotify) (or your preferred source).
-2.  Place the downloaded `.phar` file into the `plugins/` folder of your PocketMine-MP server.
-3.  Ensure you also have the **BindingManager** plugin installed.
-4.  Restart your server.
+1. Download the latest `.phar` file from the [Poggit CI page](https://poggit.pmmp.io/ci/newlandpe/LoginNotify) (or your preferred source).
+2. Place the downloaded `.phar` file into the `plugins/` folder of your PocketMine-MP server.
+3. Ensure you also have the **BindingManager** plugin installed.
+4. Restart your server.
 
 ## Configuration
 
