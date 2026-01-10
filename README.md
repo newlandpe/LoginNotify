@@ -21,6 +21,8 @@ Upon a player successfully logging into the server, LoginNotify creates a notifi
 
 ## Installation
 
+To install the plugin, follow these steps:
+
 1. Download the latest `.phar` file from the [Poggit CI page](https://poggit.pmmp.io/ci/newlandpe/LoginNotify) (or your preferred source).
 2. Place the downloaded `.phar` file into the `plugins/` folder of your PocketMine-MP server.
 3. Ensure you also have the BindingManager plugin installed.
