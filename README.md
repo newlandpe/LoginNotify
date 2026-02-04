@@ -1,5 +1,7 @@
 # LoginNotify
 
+[![Poggit CI](https://poggit.pmmp.io/ci.shield/newlandpe/LoginNotify/LoginNotify)](https://poggit.pmmp.io/ci/newlandpe/LoginNotify/LoginNotify)
+
 A PocketMine-MP plugin designed to provide flexible login notifications. It detects player login events, captures the player's name and IP address, and dispatches this information as a notification via the BindingManager plugin for extensible handling and delivery.
 
 ## Features
