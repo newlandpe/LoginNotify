@@ -1,0 +1,18 @@
+# LoginNotify Configuration
+
+notify:
+  # Notify on manual password logins (or every login when XAuth is not installed).
+  manual: true
+  # Notify on automatic session logins (requires XAuth).
+  auto: false
+  # Notify when a player completes registration (requires XAuth).
+  registration: true
+  # Notify on failed authentication attempts (requires XAuth).
+  failed_attempts: false
+
+# HTML-formatted message templates sent through BindingManager.
+# Available placeholders: {player}, {ip}, {type}, {attempts}
+messages:
+  login: "Player <b>{player}</b> logged in from IP: <code>{ip}</code> ({type})"
+  registration: "Player <b>{player}</b> registered from IP: <code>{ip}</code>"
+  failed_attempt: "Failed login attempt #{attempts} for <b>{player}</b> from IP: <code>{ip}</code>"
