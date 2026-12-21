@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace ChernegaSergiy\LoginNotify;
 
+use ChernegaSergiy\XAuth\Domain\Event\PlayerAuthenticateEvent;
 use newlandpe\BindingManager\Event\SendNotificationEvent;
 use pocketmine\player\Player;
 use pocketmine\plugin\PluginBase;
@@ -27,7 +28,14 @@ class Main extends PluginBase {
 
     public function onEnable(): void {
         $this->saveDefaultConfig();
-        $this->getServer()->getPluginManager()->registerEvents(new EventListener($this), $this);
+
+        $xauth = $this->getServer()->getPluginManager()->getPlugin('XAuth');
+        if ($xauth !== null && class_exists(PlayerAuthenticateEvent::class)) {
+            $this->getServer()->getPluginManager()->registerEvents(new XAuthEventListener($this), $this);
+            $this->getLogger()->debug('XAuth detected; listening for XAuth authentication events.');
+        } else {
+            $this->getServer()->getPluginManager()->registerEvents(new EventListener($this), $this);
+        }
     }
 
     public function notifyLogin(Player $player, string $loginType = 'manual'): void {
