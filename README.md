@@ -2,37 +2,55 @@
 
 [![Poggit CI](https://poggit.pmmp.io/ci.shield/newlandpe/LoginNotify/LoginNotify)](https://poggit.pmmp.io/ci/newlandpe/LoginNotify/LoginNotify)
 
-A PocketMine-MP plugin designed to provide flexible login notifications. It detects player login events, captures the player's name and IP address, and dispatches this information as a notification via the BindingManager plugin for extensible handling and delivery.
+A PocketMine-MP plugin that dispatches player login and failed authentication notifications through [BindingManager](https://github.com/newlandpe/BindingManager). It serves as both a ready-to-use addon and an integration example for BindingManager's event API.
 
 ## Features
 
-- **Player Login Detection:** Automatically identifies when players log into the server.
-- **IP Address Logging:** Captures the IP address from which a player logs in.
-- **BindingManager Integration:** Leverages the BindingManager plugin to dispatch detailed login notifications, allowing for customizable notification delivery methods (e.g., to Discord, Telegram, etc., depending on BindingManager's configuration).
-- **Lightweight:** Focuses solely on login event detection and notification dispatch, ensuring minimal server overhead.
+- **XAuth v2 Integration:** Listens for `PlayerAuthenticateEvent` (distinguishing `manual`, `auto`, and `registration` logins) and optionally `PlayerAuthenticationFailedEvent` when XAuth is installed.
+- **Standalone Fallback:** Falls back to `PlayerLoginEvent` (`MONITOR`, ignoring cancelled logins) when XAuth is not installed.
+- **Configurable Notifications:** Toggle each notification type and customize HTML-formatted message templates in `config.yml`.
+- **Safe HTML Escaping:** Escapes player names and IP addresses before dispatching notifications for Telegram HTML delivery.
 
 ## Dependencies
 
-This plugin requires the following plugin to be installed on your server:
-
-- **[BindingManager](https://poggit.pmmp.io/p/BindingManager)**: Used for dispatching notifications.
+- **Required:** [BindingManager](https://github.com/newlandpe/BindingManager) (delivers dispatched `SendNotificationEvent` notifications).
+- **Optional:** [XAuth](https://github.com/xauth-ecosystem/xauth-pmmp) (enables post-authentication notifications and failed attempt alerts).
 
 ## Working Principle
 
-Upon a player successfully logging into the server, LoginNotify creates a notification message containing the player's name and their login IP address. This message is then passed to the BindingManager plugin, which is responsible for the actual delivery and configuration of where and how these notifications are sent. LoginNotify itself does not directly send messages to players or external services.
+- With **XAuth** installed, LoginNotify registers `XAuthEventListener` and fires notifications only after XAuth completes authentication (or records a failed attempt).
+- Without **XAuth**, LoginNotify registers `EventListener` and fires notifications on non-cancelled `PlayerLoginEvent`s.
+- All messages are dispatched as `newlandpe\BindingManager\Event\SendNotificationEvent`. Delivery channels and user preferences are managed by BindingManager.
 
 ## Installation
 
-To install the plugin, follow these steps:
-
-1. Download the latest `.phar` file from the [Poggit CI page](https://poggit.pmmp.io/ci/newlandpe/LoginNotify) (or your preferred source).
-2. Place the downloaded `.phar` file into the `plugins/` folder of your PocketMine-MP server.
-3. Ensure you also have the BindingManager plugin installed.
+1. Download the latest `LoginNotify.phar` from the [Build](https://github.com/newlandpe/LoginNotify/actions/workflows/build.yml) workflow artifacts or [Releases](https://github.com/newlandpe/LoginNotify/releases).
+2. Place `LoginNotify.phar` into the `plugins/` folder of your PocketMine-MP server.
+3. Ensure BindingManager (and optionally XAuth) is installed.
 4. Restart your server.
 
 ## Configuration
 
-LoginNotify is a very lightweight plugin and does not have its own `config.yml`. All notification delivery and management are handled by the BindingManager plugin. Please refer to the BindingManager documentation for notification configuration.
+`plugin_data/LoginNotify/config.yml`:
+
+```yaml
+notify:
+  # Notify on manual password logins (or every login when XAuth is not installed).
+  manual: true
+  # Notify on automatic session logins (requires XAuth).
+  auto: false
+  # Notify when a player completes registration (requires XAuth).
+  registration: true
+  # Notify on failed authentication attempts (requires XAuth).
+  failed_attempts: false
+
+# HTML-formatted message templates sent through BindingManager.
+# Available placeholders: {player}, {ip}, {type}, {attempts}
+messages:
+  login: "Player <b>{player}</b> logged in from IP: <code>{ip}</code> ({type})"
+  registration: "Player <b>{player}</b> registered from IP: <code>{ip}</code>"
+  failed_attempt: "Failed login attempt #{attempts} for <b>{player}</b> from IP: <code>{ip}</code>"
+```
 
 ## Contributing
 
