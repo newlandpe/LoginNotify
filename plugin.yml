@@ -1,6 +1,6 @@
 name: LoginNotify
 version: 1.0.0
-main: ChernegaSergiy\LoginNotify\Main
+main: Newlandpe\LoginNotify\Main
 api: 5.0.0
 author: ChernegaSergiy
 description: "Dispatches player login notifications through BindingManager."

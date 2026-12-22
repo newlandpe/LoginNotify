@@ -17,13 +17,12 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\LoginNotify;
+namespace Newlandpe\LoginNotify;
 
-use ChernegaSergiy\XAuth\Domain\Event\PlayerAuthenticateEvent;
-use ChernegaSergiy\XAuth\Domain\Event\PlayerAuthenticationFailedEvent;
 use pocketmine\event\Listener;
+use pocketmine\event\player\PlayerLoginEvent;
 
-class XAuthEventListener implements Listener {
+class EventListener implements Listener {
 
     private Main $plugin;
 
@@ -33,16 +32,9 @@ class XAuthEventListener implements Listener {
 
     /**
      * @priority MONITOR
-     */
-    public function onPlayerAuthenticate(PlayerAuthenticateEvent $event): void {
-        $this->plugin->notifyLogin($event->getPlayer(), $event->getLoginType());
-    }
-
-    /**
-     * @priority MONITOR
      * @ignoreCancelled true
      */
-    public function onPlayerAuthenticationFailed(PlayerAuthenticationFailedEvent $event): void {
-        $this->plugin->notifyFailedAttempt($event->getPlayer(), $event->getFailedAttempts());
+    public function onPlayerLogin(PlayerLoginEvent $event): void {
+        $this->plugin->notifyLogin($event->getPlayer());
     }
 }

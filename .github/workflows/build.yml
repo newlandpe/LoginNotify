@@ -24,7 +24,7 @@ jobs:
         with:
           phpstan-deps: |
             newlandpe/BindingManager
-            xauth-ecosystem/xauth-pmmp
+            newlandpe/xauth-pmmp
 
       - name: Upload PHAR artifact
         uses: actions/upload-artifact@v7

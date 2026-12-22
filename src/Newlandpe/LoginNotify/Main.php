@@ -17,9 +17,9 @@
 
 declare(strict_types=1);
 
-namespace ChernegaSergiy\LoginNotify;
+namespace Newlandpe\LoginNotify;
 
-use ChernegaSergiy\XAuth\Domain\Event\PlayerAuthenticateEvent;
+use Newlandpe\XAuth\Domain\Event\PlayerAuthenticateEvent;
 use newlandpe\BindingManager\Event\SendNotificationEvent;
 use pocketmine\player\Player;
 use pocketmine\plugin\PluginBase;
