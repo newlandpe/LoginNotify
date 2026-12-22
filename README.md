@@ -14,7 +14,7 @@ A PocketMine-MP plugin that dispatches player login and failed authentication no
 ## Dependencies
 
 - **Required:** [BindingManager](https://github.com/newlandpe/BindingManager) (delivers dispatched `SendNotificationEvent` notifications).
-- **Optional:** [XAuth](https://github.com/xauth-ecosystem/xauth-pmmp) (enables post-authentication notifications and failed attempt alerts).
+- **Optional:** [XAuth](https://github.com/newlandpe/xauth-pmmp) (enables post-authentication notifications and failed attempt alerts).
 
 ## Working Principle
 
