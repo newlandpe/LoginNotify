@@ -1,6 +1,6 @@
 # LoginNotify
 
-[![Build](https://github.com/newlandpe/LoginNotify/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/newlandpe/LoginNotify/actions/workflows/build.yml)
+[![Build](https://github.com/newlandpe/LoginNotify/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/LoginNotify/actions/workflows/build.yml)
 
 A PocketMine-MP plugin that dispatches player login and failed authentication notifications through [BindingManager](https://github.com/newlandpe/BindingManager). It serves as both a ready-to-use addon and an integration example for BindingManager's event API.
 
