@@ -24,6 +24,8 @@ A PocketMine-MP plugin that dispatches player login and failed authentication no
 
 ## Installation
 
+To get LoginNotify running on your server, follow these steps:
+
 1. Download the latest `LoginNotify.phar` from the [Build](https://github.com/newlandpe/LoginNotify/actions/workflows/build.yml) workflow artifacts or [Releases](https://github.com/newlandpe/LoginNotify/releases).
 2. Place `LoginNotify.phar` into the `plugins/` folder of your PocketMine-MP server.
 3. Ensure BindingManager (and optionally XAuth) is installed.
