@@ -1,6 +1,4 @@
-<img src=".github/logo.png" align="right" width="128" alt="LoginNotify logo">
-
-# LoginNotify
+# <img src=".github/logo.png" align="right" width="128" alt="LoginNotify logo">LoginNotify
 
 [![Build](https://github.com/newlandpe/LoginNotify/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/LoginNotify/actions/workflows/build.yml)
 
